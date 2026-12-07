@@ -3,6 +3,7 @@ const { defineConfig } = require('poku');
 
 module.exports = defineConfig({
   reporter: 'compact',
+  exclude: /[/\\]website[/\\]/,
   plugins: [
     coverage({
       requireFlag: true,

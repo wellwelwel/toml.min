@@ -6,6 +6,7 @@
       "node_modules",
       "lib",
       "browser",
+      "website/dist",
       "benchmark",
       "coverage-reports",
       ".lagune"
@@ -84,7 +85,26 @@
       }
     },
     {
-      "include": ["mcr.config.ts"],
+      "include": ["website/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUndeclaredDependencies": "off"
+          },
+          "nursery": {
+            "useAriaPropsSupportedByRole": "off",
+            "useConsistentCurlyBraces": "off",
+            "useSortedClasses": "off"
+          },
+          "suspicious": {
+            "noArrayIndexKey": "off",
+            "noReactSpecificProps": "off"
+          }
+        }
+      }
+    },
+    {
+      "include": ["mcr.config.ts", "website/vite.config.ts"],
       "linter": {
         "rules": {
           "style": {
